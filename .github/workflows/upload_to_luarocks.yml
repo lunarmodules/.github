@@ -36,9 +36,9 @@ jobs:
         id: parsetag
         run: |
           semver=$(rev <<< "${{ matrix.rockspec }}" | cut -d- -f2 | rev)
-          echo "::set-output name=semver::$semver"
+          echo "semver=$semver" >> "$GITHUB_OUTPUT"
           tag=$(git tag | grep -Ex "v?${semver//\\./\\\\.}" ||:)
-          echo "::set-output name=tag::$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Upload dev rockspec to luarocks
         # Upload dev rockspecs any time they are touched
         if: ${{ !startsWith(matrix.rockspec, 'rockspecs/') }}
